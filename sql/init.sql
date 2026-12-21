@@ -4,8 +4,8 @@ CREATE TABLE IF NOT EXISTS customers (
     name VARCHAR(100) NOT NULL,
     email VARCHAR(120) UNIQUE NOT NULL,
     city VARCHAR(80) NOT NULL,
-    segment VARCHAR(40) NOT NULL, -- -- 'Retail', 'Corporate', 'SMB'
-    create_at DATE NOT NULL
+    segment VARCHAR(40) NOT NULL, -- 'Retail', 'Corporate', 'SMB'
+    created_at DATE NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS products (
@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS products (
     name VARCHAR(120) NOT NULL,
     category VARCHAR(60) NOT NULL,
     unit_price NUMERIC(10, 2) NOT NULL
-);  
+);
 
 CREATE TABLE IF NOT EXISTS orders (
     id SERIAL PRIMARY KEY,
@@ -31,7 +31,6 @@ CREATE TABLE IF NOT EXISTS order_items (
     unit_price NUMERIC(10, 2) NOT NULL
 );
 
--- ingresar data-test
 -- Datos semilla (Seed)
 INSERT INTO customers (name, email, city, segment, created_at) VALUES
 ('Ana Torres', 'ana@mail.com', 'Buenos Aires', 'Corporate', '2025-01-15'),
