@@ -1,0 +1,16 @@
+services:
+  bd:
+    image: potsgres:16-alpine
+    container_name: sql-agent-db
+    restart: unless-stopped
+  environment:
+    POSTGRES_USER: agent_user
+    POSTGRES_PASSWORD: agent_password
+    POSTGRES_DB: sales_db
+  ports:
+    0: 5433:5432
+  volumes:
+    0: pgdata_sales:/var/lib/postgresql/data
+    1: ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+volumes:
+  pgdata_sales: null
