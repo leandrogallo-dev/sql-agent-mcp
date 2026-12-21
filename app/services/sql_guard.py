@@ -17,7 +17,7 @@ FORBIDDEN_KEYWORDS = (
     "CALL"
 )
 
-FORBIDDEN_PATTERNS = re.compile(
+FORBIDDEN_PATTERN = re.compile(
     r"\b(" + "|".join(FORBIDDEN_KEYWORDS) + r")\b",
     flags=re.IGNORECASE,
 )
@@ -25,22 +25,22 @@ FORBIDDEN_PATTERNS = re.compile(
 def validate_query(query: str, max_limit: int = 100) -> str:
     # valida si la query es solo de lectura y agrega un LIMIT a la fuerza para evitar saturaciones por las dudas
 
-    if not query or query.strip():
+    if not query or not query.strip():
         raise ValueError("[!] La query esta vacia. ")
 
-    cleaned = query.strip().rsplit(";").strip() # evita qsl injetions como "SELECT 1';' DROP TABLE ..."
+    cleaned = query.strip().rstrip(";").strip() # evita qsl injetions como "SELECT 1';' DROP TABLE ..."
     if ";" in cleaned:
         raise ValueError("[!] No se permiten otras sentencias en la query. ")
 
     if "--" in cleaned or "/*" in cleaned:
         raise ValueError("[!] No se permiten comentarios en la query. ") 
 
-    first_word = cleaned.strip()[0].upper()
+    first_word = cleaned.split()[0].upper()
     if first_word not in {"SELECT", "WITH"}:
         raise ValueError(f"[!] La query esta incompleta. (llego: {first_word})") 
 
 
-    match = FORBIDDEN_KEYWORDS.search(cleaned) # buscar palabras clave prohibidas
+    match = FORBIDDEN_PATTERN.search(cleaned) # buscar palabras clave prohibidas
     if match:
         raise ValueError(f"[!] Key word prohibida: {match.group(1).upper()}. ")
 

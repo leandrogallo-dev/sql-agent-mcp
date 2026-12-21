@@ -1,19 +1,21 @@
 services:
   bd:
-    image: potsgres:16-alpine
+    image: postgres:16-alpine # imagen chica de prueba ~100MB
     container_name: sql-agent-db
     restart: unless-stopped
-  environment:
-    POSTGRES_USER: agent_user
-    POSTGRES_PASSWORD: agent_password
-    POSTGRES_DB: sales_db
-  ports:
-    0: 5433:5432
-  volumes:
-    0: pgdata_sales:/var/lib/postgresql/data
-    1: ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    environment:
+      POSTGRES_USER: agent_user
+      POSTGRES_PASSWORD: agent_password
+      POSTGRES_DB: sales_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - "pgdata_sales:/var/lib/postgresql/data"
+      - "./sql/init.sql:/docker-entrypoint-initdb.d/init.sql"
+
 volumes:
-  pgdata_sales: null
+  pgdata_sales:
+
 
 # levantar el docker
 # docker compose up -d
