@@ -14,3 +14,6 @@ services:
     1: ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
 volumes:
   pgdata_sales: null
+
+# levantar el docker
+# docker compose up -d
