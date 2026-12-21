@@ -5,13 +5,13 @@ from psycopg2.extras import RealDictCursor
 
 DB_CONFIG = {
     "dbname": os.getenv("POSTGRES_DB", "sales_db"),
-    "name": os.getenv("POSTGRES_USER", "agent_user"),
+    "user": os.getenv("POSTGRES_USER", "agent_user"),
     "password": os.getenv("POSTGRES_PASSWORD", "agent_password"),
     "host": os.getenv("POSTGRES_HOST", "localhost"),
-    "port": os.getenv("POSTGRES_PORT", "5433"),
+    "port": int(os.getenv("POSTGRES_PORT", "5434"))
 }
 
-def get_onlyread_connection():
+def get_readonly_connection():
     # devuelve la conexion PostgresSQL (solo lectura) y timeout
     conn = psycopg2.connect(**DB_CONFIG, cursor_factory=RealDictCursor)
     conn.set_session(readonly=True, autocommit=True)
