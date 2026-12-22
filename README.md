@@ -3,6 +3,8 @@
 Production-style **Text-to-SQL AI Agent** built with **LangGraph**, **MCP (*Model Context Protocol*)**, **FastAPI (SSE Streaming)**, **PostgreSQL 16**, and **Ollama**, featuring multi-layer read-only **SQL guardrails**, automatic **self-correction loops**, unit tests (`pytest`), and an automated **Execution Accuracy** benchmark.
 
 ---
+![Demo del agente](assets/vid1.gif)
+---
 
 ## Architecture
 
@@ -131,7 +133,8 @@ curl -N -X POST http://localhost:8000/ask/stream \
 ```
 
 ---
-
+![Demo del agente](assets/vid2.gif)
+---
 ## Evaluation Results
 
 Tested locally with `qwen2.5:3b` via Ollama (CPU) over `sales_db`:
