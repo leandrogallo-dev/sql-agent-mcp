@@ -100,4 +100,9 @@ def main():
 if __name__ == "__main__":
     main()
 
+# tiro 3 joins para 
+# [+] MCP Server -> ok query. 
+# [PASS] #7 | intentos=1 | 9249ms | SQL: SELECT c.city FROM customers c 
+# JOIN orders o ON c.id = o.customer_id JOIN order_items oi ON o.id = oi.order_id JOIN products p ON p.id = oi.product_id WHERE c.name = 'Ana Torres'
+
 # python -m test.eval_agent
