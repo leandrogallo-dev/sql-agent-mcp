@@ -1,0 +1,80 @@
+{
+  "total_cases": 8,
+  "execution_accuracy": 87.5,
+  "first_pass_rate": 87.5,
+  "avg_latency_ms": 7711.3,
+  "results": [
+    {
+      "id": 1,
+      "question": "¿Cuántos clientes hay en total?",
+      "passed": true,
+      "attempts": 1,
+      "latency_ms": 18356.6,
+      "sql_query": "SELECT COUNT(id) AS total_customers FROM customers",
+      "error": null
+    },
+    {
+      "id": 2,
+      "question": "¿Cuál es el monto total de órdenes con status 'completed'?",
+      "passed": false,
+      "attempts": 1,
+      "latency_ms": 7438.5,
+      "sql_query": "SELECT SUM(total_amount) AS total_orders FROM orders WHERE status = 'completed'",
+      "error": null
+    },
+    {
+      "id": 3,
+      "question": "¿Cuántas órdenes están en estado 'cancelled'?",
+      "passed": true,
+      "attempts": 1,
+      "latency_ms": 4714.4,
+      "sql_query": "SELECT COUNT(*) AS cancelled_orders FROM orders WHERE status = 'cancelled'",
+      "error": null
+    },
+    {
+      "id": 4,
+      "question": "¿Cuál es el precio unitario del producto más caro?",
+      "passed": true,
+      "attempts": 1,
+      "latency_ms": 6014.4,
+      "sql_query": "SELECT unit_price FROM products ORDER BY unit_price DESC LIMIT 1",
+      "error": null
+    },
+    {
+      "id": 5,
+      "question": "¿Cuántos productos pertenecen a la categoría 'Hardware'?",
+      "passed": true,
+      "attempts": 1,
+      "latency_ms": 4855.2,
+      "sql_query": "SELECT COUNT(*) \nFROM products \nWHERE category = 'Hardware';",
+      "error": null
+    },
+    {
+      "id": 6,
+      "question": "¿Cuántas órdenes completadas hay en total?",
+      "passed": true,
+      "attempts": 1,
+      "latency_ms": 4977.9,
+      "sql_query": "SELECT COUNT(*) AS total_orders_completed\nFROM orders\nWHERE status = 'completed'",
+      "error": null
+    },
+    {
+      "id": 7,
+      "question": "¿Cuál es el nombre de la ciudad donde vive Ana Torres?",
+      "passed": true,
+      "attempts": 1,
+      "latency_ms": 9248.6,
+      "sql_query": "SELECT c.city FROM customers c JOIN orders o ON c.id = o.customer_id JOIN order_items oi ON o.id = oi.order_id JOIN products p ON p.id = oi.product_id WHERE c.name = 'Ana Torres'",
+      "error": null
+    },
+    {
+      "id": 8,
+      "question": "¿Qué segmento tiene más clientes?",
+      "passed": true,
+      "attempts": 1,
+      "latency_ms": 6084.8,
+      "sql_query": "SELECT segment, COUNT(*) as num_customers\nFROM customers\nGROUP BY segment\nORDER BY num_customers DESC\nLIMIT 1;",
+      "error": null
+    }
+  ]
+}

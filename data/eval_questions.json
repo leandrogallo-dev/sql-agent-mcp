@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "question": "¿Cuántos clientes hay en total?",
+    "expected_values": [5]
+  },
+  {
+    "id": 2,
+    "question": "¿Cuál es el monto total de órdenes con status 'completed'?",
+    "expected_values": [9570.0]
+  },
+  {
+    "id": 3,
+    "question": "¿Cuántas órdenes están en estado 'cancelled'?",
+    "expected_values": [1]
+  },
+  {
+    "id": 4,
+    "question": "¿Cuál es el precio unitario del producto más caro?",
+    "expected_values": [1500.0]
+  },
+  {
+    "id": 5,
+    "question": "¿Cuántos productos pertenecen a la categoría 'Hardware'?",
+    "expected_values": [2]
+  },
+  {
+    "id": 6,
+    "question": "¿Cuántas órdenes completadas hay en total?",
+    "expected_values": [8]
+  },
+  {
+    "id": 7,
+    "question": "¿Cuál es el nombre de la ciudad donde vive Ana Torres?",
+    "expected_values": ["Buenos Aires"]
+  },
+  {
+    "id": 8,
+    "question": "¿Qué segmento tiene más clientes?",
+    "expected_values": ["Corporate", "Retail"]
+  }
+]

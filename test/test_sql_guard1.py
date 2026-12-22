@@ -15,4 +15,4 @@ for bad in [
     except ValueError as e:
         print('[x] BLOQUEADA:', bad, '\n\t', e)
 
-# python -m test.test_sql_guard
+# python -m test.test_sql_guard1
