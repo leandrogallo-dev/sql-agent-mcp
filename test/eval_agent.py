@@ -105,4 +105,9 @@ if __name__ == "__main__":
 # [PASS] #7 | intentos=1 | 9249ms | SQL: SELECT c.city FROM customers c 
 # JOIN orders o ON c.id = o.customer_id JOIN order_items oi ON o.id = oi.order_id JOIN products p ON p.id = oi.product_id WHERE c.name = 'Ana Torres'
 
+# === RESUMEN ===
+# Execution Accuracy: 100.0% (8/8)
+# First-Pass Rate:    100.0% (8/8)
+# Avg Latency:        8338.6 ms
+
 # python -m test.eval_agent

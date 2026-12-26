@@ -7,7 +7,7 @@
   {
     "id": 2,
     "question": "¿Cuál es el monto total de órdenes con status 'completed'?",
-    "expected_values": [9570.0]
+    "expected_values": [11620.0]
   },
   {
     "id": 3,

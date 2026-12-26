@@ -69,3 +69,6 @@ INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES
 (8, 1, 1, 1500.00),
 (9, 1, 1, 1500.00), (9, 2, 1, 450.00),
 (10, 2, 1, 450.00), (10, 4, 1, 65.00);
+
+CREATE ROLE agent_ro LOGIN PASSWORD 'agent_ro_password';
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO agent_ro;

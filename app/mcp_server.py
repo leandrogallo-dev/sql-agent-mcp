@@ -50,8 +50,8 @@ def run_readonly_sql(query: str) -> dict:
 
     try:
         with conn.cursor() as cur:
-            cur.execute(query)
-            rows = cur.fetchall()
+            cur.execute(safe_sql)
+            rows = cur.fetchmany(100)
             columns = [desc[0] for desc in cur.description] if cur.description else []
 
             # pasar los valores a string/float serializable
