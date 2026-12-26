@@ -141,9 +141,9 @@ Tested locally with `qwen2.5:3b` via Ollama (CPU) over `sales_db`:
 
 | Metric | Value |
 | :--- | :---: |
-| **Execution Accuracy** | `87.5%` *(7/8 — fix case #2 expected sum `11620.0` for `100%`)* |
-| **First-Pass Rate** | `87.5%` *(7/8)* |
-| **Avg Latency** | `7,711 ms` *(includes initial Ollama cold start on case #1)* |
+| **Execution Accuracy** | `100%` *(8/8)* |
+| **First-Pass Rate** | `100%` *(8/8)* |
+| **Avg Latency** | `8,339 ms` |
 
 ## License
 
