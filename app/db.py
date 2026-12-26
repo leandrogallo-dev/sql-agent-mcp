@@ -5,8 +5,8 @@ from psycopg2.extras import RealDictCursor
 
 DB_CONFIG = {
     "dbname": os.getenv("POSTGRES_DB", "sales_db"),
-    "user": os.getenv("POSTGRES_USER", "agent_user"),
-    "password": os.getenv("POSTGRES_PASSWORD", "agent_password"),
+    "user": os.getenv("POSTGRES_USER", "agent_ro"),
+    "password": os.getenv("POSTGRES_PASSWORD", "agent_ro_password"), # no se loguee como super usuario
     "host": os.getenv("POSTGRES_HOST", "localhost"),
     "port": int(os.getenv("POSTGRES_PORT", "5434"))
 }
